@@ -1,0 +1,72 @@
+#include <stdio.h>
+
+int main()
+{
+    char team[10][30];
+    int points[10] = {0};
+    int n = 0, choice, i, win;
+
+    do
+    {
+        printf("\n1. Add Team");
+        printf("\n2. Enter Match Result");
+        printf("\n3. View Points Table");
+        printf("\n4. Exit");
+
+        printf("\nEnter choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                printf("Enter team name: ");
+                scanf(" %[^\n]", team[n]);
+
+                points[n] = 0;
+                n++;
+
+                printf("Team added!\n");
+                break;
+
+            case 2:
+                for(i = 0; i < n; i++)
+                {
+                    printf("%d. %s\n", i+1, team[i]);
+                }
+
+                printf("Enter winning team S.No: ");
+                scanf("%d", &win);
+
+                if(win >= 1 && win <= n)
+                {
+                    points[win-1] += 2;
+                    printf("2 points added!\n");
+                }
+                else
+                {
+                    printf("Invalid number!\n");
+                }
+                break;
+
+            case 3:
+                printf("\n--- POINTS TABLE ---\n");
+
+                for(i = 0; i < n; i++)
+                {
+                    printf("%d. %s - %d points\n",
+                    i+1, team[i], points[i]);
+                }
+                break;
+
+            case 4:
+                printf("Thank you!\n");
+                break;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+
+    } while(choice != 4);
+
+    return 0;
+}
